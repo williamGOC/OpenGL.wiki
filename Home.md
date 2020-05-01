@@ -1,2 +1,2 @@
 # OpenGL in Physics
-* [Quick Start Guide](https://github.com/thrust/thrust.wiki.git)
+* [Quick Start Guide](https://github.com/williamGOC/OpenGL/wiki/Quick-Start-Guide)
