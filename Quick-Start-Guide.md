@@ -26,3 +26,7 @@ int main(int argc, char** argv) {
    return 0;
 }
 ```
+To compile this file we must use
+```console
+groot@iron:~ g++ emptywindow.cpp -lglut
+```
