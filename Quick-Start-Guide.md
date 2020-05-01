@@ -69,3 +69,19 @@ An example of using each primitive type is shown in the image below.
 <p align="center">
   <img src="https://user-images.githubusercontent.com/37045478/80782597-366bd280-8b4d-11ea-86c4-0ad519fe3393.png">
 </p>
+
+## Vertex Attributes
+
+At a minimum, a primitive must consists of at least one vertex. A vertex defines a point in 2D or 3D space relative to the current reference frame. A vertex can also define a number of attributes that will effect the way the vertex is rendered to the screen. In the fixed-function pipeline a number of functions are defined that affect the different vertex attributes.
+
+A few of the more commonly used attributes are:
+* Color: A 3- or 4-component color that represents the red, green, blue, and in the case of 4-component colors, the alpha channels of the vertex that is to be drawn.
+* Normal: A 3-component vector that represents the surface normal of the vertex that is to be drawn. The normal is necessary to compute correct lighting information for a particular vertex.
+* Texture Coordinate: A 1-, 2-, 3-, or 4-component value that represents the texel that is used to apply the currently bound texture to the vertex that is to be drawn.
+
+There are a few more attributes that can be applied to vertices in the fixed-function pipeline, but these are the most common. In this article I will only apply the color attribute while the normal and texture coordinates will be shown in a later article.
+
+It is important to understand the order in which the attributes must be applied to a vertex.
+You must first specify the attributes using the glNormal, glColor, and glTexCoord and then finally define the current vertex using the glVertex family of functions. I will describe and demonstrate these functions in more detail later in the article.
+
+It is also important to understand that once an attribute is set using the glColor, glNormal, or glTexCoord method, that attribute will remain active for all subsequent vertices that are rendered until it is explicitly changed.
