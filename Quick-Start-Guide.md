@@ -65,3 +65,7 @@ When we use immediate mode to draw primitives, we always begin our primitive lis
 * ```GL_POLYGON``` is used to draw a closed (convex) polygon from any number of vertices.
 
 An example of using each primitive type is shown in the image below.
+
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/37045478/80782597-366bd280-8b4d-11ea-86c4-0ad519fe3393.png">
+</p>
