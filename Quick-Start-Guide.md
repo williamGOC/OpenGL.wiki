@@ -46,4 +46,22 @@ OpenGL state values can be queried using ```glIsEnabled``` or the ```glGet``` fa
 GLfloat currentColor[4];
 glGetFloatv( GL_CURRENT_COLOR, currentColor );
 ```
+There are also functions to query the state of boolean parameters using ```glGetBooleanv``` and in this case the returned parameter will be either ```GL_FALSE``` for any value that is 0 and ```GL_TRUE``` for any value that is anything other than 0.
+
+To query integer, or double state parameters, you would use the ```glGetIntegerv```, or ```glGetDoublev``` methods. 
 ## Primitives
+Before we begin with the rendering code, I want to make a formal definition of what a “primitive” is in OpenGL. OpenGL has support for 10 different primitive types.
+
+When we use immediate mode to draw primitives, we always begin our primitive list with a call to glBegin and our primitive list is always terminated with a call to glEnd. The parameter that is passed to glBegin determines the type of primitive we want to draw and it can be one of the following values:
+* ```GL_POINTS``` treats each vertex as a point that will be rendered to the screen. Points will always be drawn the same size irrelevant of their distance to the camera determined by the value specified by the glPointSize(GLfloat size) method. The standard size for points is 1.
+* ```GL_LINES``` treats each pair of vertices as separate line segments. You must specify at least 2 vertices for a line to be drawn.
+* ```GL_LINE_STRIP``` will draw an open connected series of lines where each vertex is connected by a line segment. The last vertex specified will not be automatically connected to the first vertex.
+* ```GL_LINE_LOOP``` will draw a closed connected series of lines where each vertex is connected by a line segment. The last vertex will be automatically connected to the first vertex in the list.
+* ```GL_TRIANGLES``` treats each triple set of vertices as a single triangle. Individual triangle primitives will not be connected.
+* ```GL_TRIANGLE_STRIP``` will draw a connected group of triangles. For each additional vertex after the 3rd, the triangle is closed by adding an edge from the to the vertex.
+* ```GL_TRIANGLE_FAN``` is useful for drawing circles with any number of vertices where the first vertex is the central vertex that is used to connect all additional vertices in the list.
+* ```GL_QUADS``` is used to draw a set of separated quadrilaterals (4-vertex polygons).
+* ```GL_QUAD_STRIP``` is used to draw a set of connected quadrilaterals.
+* ```GL_POLYGON``` is used to draw a closed (convex) polygon from any number of vertices.
+
+An example of using each primitive type is shown in the image below.
