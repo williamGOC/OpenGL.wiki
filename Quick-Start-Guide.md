@@ -30,3 +30,20 @@ To compile this file we must use
 ```console
 groot@iron:~ g++ emptywindow.cpp -lglut
 ```
+## State
+OpenGL is implemented internally as a state machine. State can be anything from the current vertex color, the current texture that will be applied to a primitive, light and material states, fog, currently bound buffers, or render targets, etcetera. Each state value can be modified, and the current state can also be queried.
+
+Boolean states can be enabled using the ```glEnable``` method and disabled using the ```glDisable``` method. By default all OpenGL boolean states have the value ```GL_FALSE``` (except for ```GL_DITHER``` and ```GL_MULTISAMPLE``` which have a default value of ```GL_TRUE```). A few of the important states to know about are:
+* ```GL_DEPTH_TEST```: If enabled, do depth comparisons and update the depth buffer. Note that even if the depth buffer exists and the depth mask is non-zero, the depth buffer is not updated if the depth test is disabled.
+* ```GL_CULL_FACE```: If enabled, cull polygons based on their winding in window coordinates. The default winding order of front-facing polygons is counter-clockwise.
+
+There are more important states but they will be discussed in the article about texturing and lighting.
+
+OpenGL state values can be queried using ```glIsEnabled``` or the ```glGet``` family of functions. For example, to query the currently specified color you would use the following function:
+```c++
+// The stored color is always 4 components even if 
+// we are only concerned with the red, green, and blue components.
+GLfloat currentColor[4];
+glGetFloatv( GL_CURRENT_COLOR, currentColor );
+```
+## Primitives
